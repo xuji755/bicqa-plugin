@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-	id: "bicqa-settings-ui",
+	id: "@dbaiops/bicqa-settings-ui",
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
