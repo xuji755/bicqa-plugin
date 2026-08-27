@@ -4,7 +4,7 @@
 
 ## 〇、GitHub 仓库（先建好再发布）
 
-仓库地址已填进各包 `package.json`：`https://github.com/xuji755/blue883848.git`。
+仓库地址已填进各包 `package.json`：`https://github.com/xuji755/bicqa-plugin.git`。
 本机目录 `D:\bic-qa` 就是仓库根（含 README/LICENSE/.gitignore/工作流/驱动等），创建并推送：
 
 ```bash
@@ -18,10 +18,10 @@ cd D:\bic-qa
 git init -b main
 git add -A
 git commit -m "init: KES 性能分析 + BIC-QA 工具集（DSH 插件）"
-gh repo create xuji755/blue883848 --public --source . --remote origin --push
+gh repo create xuji755/bicqa-plugin --public --source . --remote origin --push
 
-# 方式 B（不用 gh）：github.com → New repository → 名称 blue883848 → Public 后：
-#   git remote add origin https://github.com/xuji755/blue883848.git
+# 方式 B（不用 gh）：github.com → New repository → 名称 bicqa-plugin → Public 后：
+#   git remote add origin https://github.com/xuji755/bicqa-plugin.git
 #   git push -u origin main
 ```
 
@@ -30,7 +30,7 @@ gh repo create xuji755/blue883848 --public --source . --remote origin --push
 
 ## 〇、发布前的检查清单
 
-1. 已填好你的账号信息：npm scope = `@bic-qa`（你的 npm 用户名），`repository.url` = `https://github.com/xuji755/blue883848.git`（记得先在 GitHub 建同名仓库 `xuji755/blue883848`）；
+1. 已填好你的账号信息：npm scope = `@bic-qa`（你的 npm 用户名），`repository.url` = `https://github.com/xuji755/bicqa-plugin.git`（记得先在 GitHub 建同名仓库 `xuji755/bicqa-plugin`）；
 2. 确认没有把 `node_modules`、`apply-diag.json`、`bicqa.config.json`（含密钥！）打进发布包：
    - npm **永远不会**打包 `node_modules`（schemastery 等依赖会在安装时自动拉取）；
    - 每个包 `files` 字段已限定只发布必要文件（`index.js` / `client.js` / `cordis.patch.yml`）；

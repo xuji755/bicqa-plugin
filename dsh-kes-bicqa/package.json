@@ -37,7 +37,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/xuji755/blue883848.git"
+    "url": "https://github.com/xuji755/bicqa-plugin.git"
   },
   "publishConfig": {
     "access": "public"

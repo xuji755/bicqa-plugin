@@ -1,4 +1,4 @@
-# blue883848 —— KES 性能分析 + BIC-QA 工具集（DSH 插件）
+# bicqa-plugin —— KES 性能分析 + BIC-QA 工具集（DSH 插件）
 
 在 [DeepSeek Harness（DSH）](https://github.com/deepseek-ai/deepseek-harness) 内为
 **KingbaseES（KES）** 提供一站式性能分析与数据库知识问答能力：
@@ -36,7 +36,7 @@ dsh plugin --profile web add @bic-qa/dsh-kes-bicqa
 ## 仓库结构
 
 ```
-blue883848/
+bicqa-plugin/
 ├─ kes-perf-plugin/          # KES 性能分析插件（5 工具）
 ├─ bicqa-plugin/             # BIC-QA 工具集（13 工具 + 设置命名空间）
 ├─ bicqa-settings-ui/        # 浏览器端设置卡片（dsh.client 双面包）
