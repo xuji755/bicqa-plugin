@@ -1,6 +1,8 @@
 # 发布指南（npm 公共插件库）
 
-把本项目的 4 个包发布到 npm，让所有人 `dsh plugin add` 一键安装使用。
+把本项目发布到 npm 供大家 `dsh plugin add` 安装使用。
+**当前发布范围：2 个 BIC-QA 包**（`@bic-qa/bicqa-plugin`、`@bic-qa/bicqa-settings-ui`）；
+KES 相关（`kes-perf-plugin`、bundle `dsh-kes-bicqa`）**不发布**，通过本仓库开源分发（file:// / GitHub 安装）。
 
 ## 〇、GitHub 仓库（先建好再发布）
 
@@ -37,14 +39,14 @@ gh repo create xuji755/bicqa-plugin --public --source . --remote origin --push
    - 用 `npm pack --dry-run` 预览包内容，确认不含 `bicqa.config.json`、`apply-diag.json`、`node_modules`；
 3. 发布前先在本地按 `README-install.md` 完整验证一遍功能（本机已通过）。
 
-> 4 个包（scope 为 `@bic-qa`，即你的 npm 用户名）：
+> 包清单（scope 为 `@bic-qa`，即你的 npm 用户名；✅=发布到 npm，⬜=仓库开源不发布）：
 >
-> | 包 | 内容 |
-> |---|---|
-> | `@bic-qa/kes-perf-plugin` | KES KWR 生成 + BIC-QA 深度分析（5 工具） |
-> | `@bic-qa/bicqa-plugin` | BIC-QA 工具集（13 工具）+ 设置命名空间 |
-> | `@bic-qa/bicqa-settings-ui` | 浏览器端设置卡片（dsh.client 双面包） |
-> | `@bic-qa/dsh-kes-bicqa` | **bundle 聚合包**（`dsh.bundle.patch`，一键安装全部） |
+> | 包 | 内容 | 发布 |
+> |---|---|---|
+> | `@bic-qa/bicqa-plugin` | BIC-QA 工具集（13 工具）+ 设置命名空间 | ✅ |
+> | `@bic-qa/bicqa-settings-ui` | 浏览器端设置卡片（dsh.client 双面包） | ✅ |
+> | `@bic-qa/kes-perf-plugin` | KES KWR 生成 + BIC-QA 深度分析（5 工具） | ⬜（依赖本地修复版 kb 驱动，走仓库分发） |
+> | `@bic-qa/dsh-kes-bicqa` | bundle 聚合包（依赖 kes，未发布） | ⬜ |
 
 ## 一、npm 账号申请（你现在就可以做）
 
@@ -61,62 +63,66 @@ gh repo create xuji755/bicqa-plugin --public --source . --remote origin --push
 
 ## 二、发布（推荐：统一版本 + tag 自动发布）
 
-4 个包**保持同一版本号**，仓库已配置 `.github/workflows/publish.yml`：推送 `v*` 标签即按依赖序自动发布。
+2 个 BIC-QA 包**保持同一版本号**，仓库已配置 `.github/workflows/publish.yml`：推送 `v*` 标签即自动发布这两个包。
 
 ```bash
-# 1. 统一升版本（4 个包同步，改一个脚本即可）
+# 1. 统一升版本（4 个包同步，改一个脚本即可；未发布的 kes/bundle 版本保持一致不冲突）
 node scripts/set-version.mjs 1.0.1
 
-# 2. 提交 + 打标签 + 推送（触发 CI 自动发布到 npm）
+# 2. 提交 + 打标签 + 推送（触发 CI 自动发布 2 个 bicqa 包）
 git add -A && git commit -m "release: v1.0.1"
 git tag v1.0.1
 git push && git push --tags
 ```
 
-- 前提：仓库 Secret `NPM_TOKEN`（见"〇、GitHub 仓库"一节）。
-- 想手动发布（不走 CI）：按依赖顺序在各包目录 `npm publish --access public`
-  （`kes-perf-plugin` → `bicqa-plugin` → `bicqa-settings-ui` → `dsh-kes-bicqa`）；
+- 前提：仓库 Secret `NPM_TOKEN`（见"〇、GitHub 仓库"一节；token 需开启 **2FA bypass**，否则发布被 403）。
+- 想手动发布（不走 CI）：
+  ```bash
+  cd D:\bic-qa\bicqa-plugin         && npm --registry=https://registry.npmjs.org/ publish --access public
+  cd D:\bic-qa\bicqa-settings-ui    && npm --registry=https://registry.npmjs.org/ publish --access public
+  ```
 - 发布前建议每个包 `npm pack --dry-run` 检查内容（确认不含密钥/node_modules）。
 
-## 三、用户安装（三种方式）
+## 三、用户安装
 
-### 方式 A：bundle 一键安装（推荐，体验最接近"插件库"）
+### 方式 A：npm 安装 2 个 BIC-QA 包 + 仓库克隆 KES（当前推荐）
 
 ```bash
-# ① 安装（自动把 4 个子包 + MCP 依赖装进 profile，并自动注册全部插件行）
-dsh plugin --profile <你的profile名> add @bic-qa/dsh-kes-bicqa
-#   例如：dsh plugin --profile web add @bic-qa/dsh-kes-bicqa
-#   等价于 pnpm --dir <profile目录> add @bic-qa/dsh-kes-bicqa，装完自动加入 bundles 层
+# ① 安装已发布的 BIC-QA 包
+dsh plugin --profile web add @bic-qa/bicqa-plugin
+dsh plugin --profile web add @bic-qa/bicqa-settings-ui
+#    （bicqa-settings-ui 是浏览器卡片；新增客户端包后重启 DSH 生效）
 
-# ② 配置（两处）
-#    - 编辑 <profile>/cordis.patch.yml 中 mcp-client-kes 行的连接串占位符 → 你的 KES 连接串
-#    - 工作区根放 bicqa.config.json（apiKey + kes.dbUrl，见 README-install.md）
-# ③ 重启 DSH，新会话即可使用 18 个工具 + 设置界面卡片
+# ② KES 组件从本仓库分发（未发 npm）
+git clone https://github.com/xuji755/bicqa-plugin.git
+#    按 README-install.md 的 file:// 方式挂载 kes-perf-plugin（含 vendor 的 kb 驱动）
+
+# ③ 配置：工作区根放 bicqa.config.json（apiKey + kes.dbUrl，见 README-install.md）
+# ④ 重启 DSH，新会话即可使用工具 + 设置界面卡片
 ```
 
-### 方式 B：单独装某几个包
+### 方式 B：手动在 cordis.patch.yml 加行
 
 ```bash
 dsh plugin --profile web add @bic-qa/bicqa-plugin
-# 然后手动在 cordis.patch.yml 加行：
+# 然后手动加行：
 #   - id: bicqa
 #     name: '@bic-qa/bicqa-plugin'
 #     config: { configPath: '绝对路径/bicqa.config.json' }   # 可选，默认读工作区根 bicqa.config.json
 ```
 
-### 方式 C：GitHub 开源 + 本地安装（不上 npm 也可以分发）
+### 方式 C：GitHub 开源 + 本地安装（KES 与完整套件走这里）
 
-- 把 `D:\bic-qa` 下的 `kes-perf-plugin/`、`bicqa-plugin/`、`bicqa-settings-ui/`、`dsh-kes-bicqa/`、`driver/`、`mcp/`、
-  `README-install.md`、`PUBLISH.md` 推到一个公开仓库（注意：**不要**提交 `bicqa.config.json`、`apply-diag.json`）；
-- 用户可 `dsh plugin add github:你的用户名/dsh-kes-bicqa`（git 安装）或克隆后按 README-install.md 的
-  file:// 方式挂载；
-- npm 方式安装时 kb 驱动与 MCP server 作为依赖自动拉取；GitHub 方式则随仓库一并提供 `driver/`、`mcp/`。
+- 仓库即 `D:\bic-qa` 整树（含 `kes-perf-plugin/`、`bicqa-plugin/`、`bicqa-settings-ui/`、`dsh-kes-bicqa/`、
+  `driver/` 修复版 kb 驱动、`README-install.md`、`PUBLISH.md`；**不含** `bicqa.config.json` 等密钥）；
+- 用户克隆后按 README-install.md 的 file:// 方式挂载全部组件（含 KES）；
+- `dsh-kes-bicqa` bundle 需先发布 kes-perf-plugin 才可用 npm 一键安装；当前未发布，请用方式 C 或 A。
 
 ## 四、发布后自检
 
 ```bash
-npm view @bic-qa/dsh-kes-bicqa version          # 能看到版本即发布成功
-npm view @bic-qa/dsh-kes-bicqa dependencies     # 依赖清单正确
+npm view @bic-qa/bicqa-plugin version          # 能看到版本即发布成功
+npm view @bic-qa/bicqa-settings-ui version     # 能看到版本即发布成功
 # 在干净环境（或另一台机器）按「方式 A」安装验证一次最稳妥
 ```
 

@@ -1,6 +1,6 @@
 {
   "name": "@bic-qa/dsh-kes-bicqa",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "KES 性能分析 + BIC-QA 工具集一键安装包（DSH profile bundle）：MCP 只读接入 + KWR 报告生成/深度分析（异步取回官方 HTML 分析报告）+ BIC-QA 知识问答/报告分析 + 设置界面卡片。",
   "keywords": [

@@ -21,7 +21,7 @@
 
 ## 版本与发布流程（保持 4 个包同版本）
 
-1. 统一升版本（4 个包保持同一版本号）：
+1. 统一升版本（4 个包保持同一版本号；CI 只发布其中 2 个 BIC-QA 包，kes/bundle 在仓库内保持版本一致即可）：
    ```bash
    node scripts/set-version.mjs 1.1.0
    ```
@@ -31,11 +31,12 @@
    git tag v1.1.0
    git push && git push --tags
    ```
-3. `.github/workflows/publish.yml` 自动把 4 个包发布到 npm（需要仓库 Secret：`NPM_TOKEN`，npmjs.com → Access Tokens → 新建 **Publish** 类型 token）。
-4. 自检：`npm view @bic-qa/dsh-kes-bicqa version`。
+3. `.github/workflows/publish.yml` 自动把 **2 个 BIC-QA 包**（`@bic-qa/bicqa-plugin`、`@bic-qa/bicqa-settings-ui`）发布到 npm
+   （需要仓库 Secret：`NPM_TOKEN`，npmjs.com → Access Tokens → 新建 **Publish** 类型 token 并启用 **2FA bypass**）。
+4. 自检：`npm view @bic-qa/bicqa-plugin version`。
 
-> 手动发布（不走 CI）见 `PUBLISH.md`；发布顺序必须按依赖序：
-> `kes-perf-plugin` → `bicqa-plugin` → `bicqa-settings-ui` → `dsh-kes-bicqa`。
+> 手动发布（不走 CI）见 `PUBLISH.md`；发布顺序：`bicqa-plugin` → `bicqa-settings-ui`。
+> `kes-perf-plugin` 与 `dsh-kes-bicqa` 目前**不发布**（KES 走仓库分发）；将来要发 bundle 需先发布 kes 包。
 
 ## 安全红线
 

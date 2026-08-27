@@ -1,8 +1,10 @@
 name: Publish to npm
 
-# 推送 v* 标签（如 v1.1.0）时自动把 4 个包发布到 npm（按依赖顺序）。
+# 推送 v* 标签（如 v1.1.0）时自动把 2 个 BIC-QA 包发布到 npm。
+# 说明：kes-perf-plugin 与 dsh-kes-bicqa（bundle，依赖 kes）暂不发布——
+#       KES 组件通过本仓库开源分发（file:// / GitHub 安装方式，见 README-install.md）。
 # 前提：仓库 Settings → Secrets and variables → Actions 添加 NPM_TOKEN
-#       （npmjs.com → Access Tokens → Generate New Token → Publish，权限只给相关包）。
+#       （npmjs.com → Access Tokens → Generate New Token → Publish，并启用 2FA bypass）。
 on:
   push:
     tags:
@@ -21,15 +23,11 @@ jobs:
           node-version: 20
           registry-url: https://registry.npmjs.org
 
-      - name: Publish packages (dependency order)
+      - name: Publish BIC-QA packages
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
-          cd kes-perf-plugin
-          npm publish --access public
-          cd ../bicqa-plugin
+          cd bicqa-plugin
           npm publish --access public
           cd ../bicqa-settings-ui
-          npm publish --access public
-          cd ../dsh-kes-bicqa
           npm publish --access public

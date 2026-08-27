@@ -6,23 +6,26 @@
 - **KWR 报告生成 → BIC-QA 深度分析 → 官方 HTML 分析报告自动取回**（异步发起，5-10 分钟后台完成）
 - BIC-QA 数据库知识问答 / AWR / 日志 / 慢 SQL 分析（默认异步 + 流式取回，不阻塞等待）
 - DSH 设置界面配置 API Key（`bicqa` 设置卡片）
-- **一条命令一键安装**（bundle 包 `@bic-qa/dsh-kes-bicqa`）
+- npm 发布 2 个 BIC-QA 包；KES 组件经本仓库开源分发（含修复版 kb 驱动）
 
 ## 快速开始
 
 ```bash
-# 1. 安装（自动注册全部插件行 + 依赖）
-dsh plugin --profile web add @bic-qa/dsh-kes-bicqa
+# 1. 安装已发布的 2 个 BIC-QA 包
+dsh plugin --profile web add @bic-qa/bicqa-plugin
+dsh plugin --profile web add @bic-qa/bicqa-settings-ui
+#    （bicqa-settings-ui 是设置界面卡片，新增后重启 DSH 生效）
 
-# 2. 配置（两处）
-#    - 编辑 <profile>/cordis.patch.yml 中 mcp-client-kes 行的连接串占位符 → 你的 KES 连接串
-#    - 工作区根放 bicqa.config.json（参考 bicqa.config.example.json；apiKey 必填）
+# 2. KES 组件（未发 npm，从本仓库分发）
+git clone https://github.com/xuji755/bicqa-plugin.git
+#    按 README-install.md 的 file:// 方式挂载 kes-perf-plugin（仓库自带修复版 kb 驱动）
 
-# 3. 重启 DSH，新会话即可使用 18 个工具 + 设置界面卡片
+# 3. 配置：工作区根放 bicqa.config.json（参考 bicqa.config.example.json；apiKey 必填）
+# 4. 重启 DSH，新会话即可使用工具 + 设置界面卡片
 ```
 
-> 若不方便使用 npm，可克隆本仓库按 [README-install.md](./README-install.md) 的 file:// 方式挂载。
-> 完整安装手册见 [README-install.md](./README-install.md)，发布指南见 [PUBLISH.md](./PUBLISH.md)。
+> 完整安装手册见 [README-install.md](./README-install.md)，发布说明见 [PUBLISH.md](./PUBLISH.md)
+> （当前发布 2 个 bicqa 包；KES 相关包通过本仓库开源分发）。
 
 ## 提供的能力
 
