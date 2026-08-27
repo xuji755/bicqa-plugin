@@ -104,13 +104,17 @@ export function apply(ctx, pluginConfig) {
   }
 
   // 设置界面值优先于 bicqa.config.json；未设置的字段回退到文件配置
+  let settingsKeyApplied = false
   function applySettingsOverlay() {
     if (!settingsScope || !cfg) return
     try {
       const s = settingsScope.get() || {}
       if (s && typeof s === 'object') {
         for (const k of ['apiKey', 'baseUrl', 'language', 'timeoutMs', 'outputDir', 'curlPath', 'maxUploadBytes', 'autoDownloadReports']) {
-          if (s[k] !== undefined && s[k] !== null && s[k] !== '') cfg[k] = s[k]
+          if (s[k] !== undefined && s[k] !== null && s[k] !== '') {
+            cfg[k] = s[k]
+            if (k === 'apiKey') settingsKeyApplied = true
+          }
         }
       }
     } catch (e) { /* ignore */ }
@@ -775,6 +779,7 @@ export function apply(ctx, pluginConfig) {
           configPath: cfgProcessPath || null,
           statePath: statePath || null,
           settingsNamespace: settingsScope ? 'bicqa（可在 DSH 设置界面配置）' : null,
+          apiKeySource: settingsKeyApplied ? 'settings（设置界面，优先）' : 'file（bicqa.config.json）',
           rememberedSessions: sessions,
           runningTasks: Object.keys(state.tasks || {}).filter((k) => (state.tasks[k] || {}).status === 'running').map((k) => ({ taskId: k, conversationId: state.tasks[k].conversationId || null, chars: ((state.tasks[k].answer || '')).length, updatedAt: state.tasks[k].updatedAt || null })),
           tools: ['bicqa_status', 'bicqa_ping', 'bicqa_ask', 'bicqa_fetch', 'bicqa_create_session', 'bicqa_upload_attachment', 'bicqa_delete_attachment', 'bicqa_download_file', 'bicqa_stop_session', 'bicqa_session_detail', 'bicqa_rename_session', 'bicqa_list_sessions', 'bicqa_reload_config']

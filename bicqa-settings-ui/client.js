@@ -8,7 +8,7 @@ window.__ModuleLoader__.load({
 		let react = require("react");
 		let _deepseek_ai_dsh_client_runtime_client = require("@deepseek-ai/dsh-client-runtime/client");
 		//#region styles
-		const css = ".bq-card{border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-3);border-radius:12px;list-style:none;transition:border-color .16s,background .16s}.bq-card:hover{border-color:var(--dsw-alias-label-dimmed)}.bq-card-open{background:var(--dsw-alias-bg-layer-2);border-color:var(--dsw-alias-label-dimmed)}.bq-header{appearance:none;width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer;background:0 0;border:0;border-radius:12px;align-items:center;gap:12px;padding:14px 16px;display:flex}.bq-header:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:-2px}.bq-head-text{flex-direction:column;flex:1;gap:4px;min-width:0;display:flex}.bq-name{color:var(--dsw-alias-label-primary);font-size:15px;font-weight:600;line-height:1.4}.bq-desc{color:var(--dsw-alias-label-tertiary);font-size:13px;line-height:1.5}.bq-body{border-top:1px solid var(--dsw-alias-border-l2);margin:0 16px;padding-bottom:8px}.bq-field{flex-direction:column;gap:6px;padding:12px 0;display:flex}.bq-field+.bq-field{border-top:1px solid var(--dsw-alias-border-l2)}.bq-field-head{align-items:center;gap:8px;display:flex}.bq-label{min-width:0;color:var(--dsw-alias-label-primary);flex:1;font-size:13px;font-weight:500;line-height:1.5}.bq-badges{align-items:center;gap:8px;display:inline-flex}.bq-badge{white-space:nowrap;background:var(--dsw-alias-bg-module-platform);color:var(--dsw-alias-label-secondary);border-radius:999px;padding:1px 8px;font-size:11px;font-weight:500;line-height:17px}.bq-badge-muted{white-space:nowrap;color:var(--dsw-alias-label-tertiary);border-radius:999px;padding:1px 8px;font-size:11px;line-height:17px}.bq-input{border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-3);height:34px;font:inherit;color:var(--dsw-alias-label-primary);border-radius:8px;padding:0 12px;font-size:13px;line-height:1.5}.bq-input:focus-visible{border-color:var(--dsw-alias-brand-primary);outline:none}.bq-input:disabled{color:var(--dsw-alias-label-tertiary);cursor:default}.bq-input-invalid{border-color:var(--dsw-alias-label-error)}.bq-invalid{color:var(--dsw-alias-label-error);margin:0;font-size:12px;line-height:1.5}.bq-hint{color:var(--dsw-alias-label-tertiary);margin:0;font-size:12px;line-height:1.5}.bq-footer{border-top:1px solid var(--dsw-alias-border-l2);justify-content:flex-end;align-items:center;gap:8px;padding:12px 0 4px;display:flex}.bq-failed{min-width:0;color:var(--dsw-alias-label-error);flex:1;margin:0;font-size:12px;line-height:1.5}.bq-btn,.bq-btn-primary{appearance:none;font:inherit;cursor:pointer;border:1px solid transparent;border-radius:8px;padding:5px 14px;font-size:13px;line-height:1.5}.bq-btn{border-color:var(--dsw-alias-border-l2);color:var(--dsw-alias-label-secondary);background:0 0}.bq-btn-primary{background:var(--dsw-alias-brand-primary);color:var(--dsw-alias-label-on-brand)}.bq-btn:disabled,.bq-btn-primary:disabled{cursor:default;opacity:.5}.bq-pending{white-space:nowrap;background:var(--dsw-alias-bg-module-platform);color:var(--dsw-alias-label-secondary);border-radius:999px;flex:none;padding:1px 8px;font-size:11px;font-weight:500;line-height:17px}.bq-readonly{color:var(--dsw-alias-label-tertiary);margin:12px 0 0;font-size:12px;line-height:1.5}";
+		const css = ".bq-card{border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-3);border-radius:12px;list-style:none;transition:border-color .16s,background .16s}.bq-card:hover{border-color:var(--dsw-alias-label-dimmed)}.bq-card-open{background:var(--dsw-alias-bg-layer-2);border-color:var(--dsw-alias-label-dimmed)}.bq-header{appearance:none;width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer;background:0 0;border:0;border-radius:12px;align-items:center;gap:12px;padding:14px 16px;display:flex}.bq-header:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:-2px}.bq-head-text{flex-direction:column;flex:1;gap:4px;min-width:0;display:flex}.bq-name{color:var(--dsw-alias-label-primary);font-size:15px;font-weight:600;line-height:1.4}.bq-desc{color:var(--dsw-alias-label-tertiary);font-size:13px;line-height:1.5}.bq-body{border-top:1px solid var(--dsw-alias-border-l2);margin:0 16px;padding-bottom:8px}.bq-field{flex-direction:column;gap:6px;padding:12px 0;display:flex}.bq-field+.bq-field{border-top:1px solid var(--dsw-alias-border-l2)}.bq-field-head{align-items:center;gap:8px;display:flex}.bq-label{min-width:0;color:var(--dsw-alias-label-primary);flex:1;font-size:13px;font-weight:500;line-height:1.5}.bq-badges{align-items:center;gap:8px;display:inline-flex}.bq-badge{white-space:nowrap;background:var(--dsw-alias-bg-module-platform);color:var(--dsw-alias-label-secondary);border-radius:999px;padding:1px 8px;font-size:11px;font-weight:500;line-height:17px}.bq-badge-muted{white-space:nowrap;color:var(--dsw-alias-label-tertiary);border-radius:999px;padding:1px 8px;font-size:11px;line-height:17px}.bq-input{border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-3);height:34px;font:inherit;color:var(--dsw-alias-label-primary);border-radius:8px;padding:0 12px;font-size:13px;line-height:1.5}.bq-input:focus-visible{border-color:var(--dsw-alias-brand-primary);outline:none}.bq-input:disabled{color:var(--dsw-alias-label-tertiary);cursor:default}.bq-input-invalid{border-color:var(--dsw-alias-label-error)}.bq-invalid{color:var(--dsw-alias-label-error);margin:0;font-size:12px;line-height:1.5}.bq-hint{color:var(--dsw-alias-label-tertiary);margin:0;font-size:12px;line-height:1.5}.bq-footer{border-top:1px solid var(--dsw-alias-border-l2);justify-content:flex-end;align-items:center;gap:8px;padding:12px 0 4px;display:flex}.bq-failed{min-width:0;color:var(--dsw-alias-label-error);flex:1;margin:0;font-size:12px;line-height:1.5}.bq-btn,.bq-btn-primary{appearance:none;font:inherit;cursor:pointer;border:1px solid transparent;border-radius:8px;padding:5px 14px;font-size:13px;line-height:1.5}.bq-btn{border-color:var(--dsw-alias-border-l2);color:var(--dsw-alias-label-secondary);background:0 0}.bq-btn-primary{background:var(--dsw-alias-label-primary);color:var(--dsw-alias-bg-layer-3)}.bq-input-row{display:flex;gap:6px;align-items:center}.bq-reveal{appearance:none;font:inherit;cursor:pointer;border:1px solid var(--dsw-alias-border-l2);color:var(--dsw-alias-label-secondary);background:0 0;border-radius:8px;padding:5px 10px;font-size:12px;line-height:1.4;white-space:nowrap;flex:none}.bq-reveal:hover:not(:disabled){color:var(--dsw-alias-label-primary);border-color:var(--dsw-alias-label-dimmed)}.bq-reveal:disabled{cursor:default;opacity:.4}.bq-ok{min-width:0;color:#1a7f37;flex:1;margin:0;font-size:12px;line-height:1.5}.bq-btn:disabled,.bq-btn-primary:disabled{cursor:default;opacity:.5}.bq-pending{white-space:nowrap;background:var(--dsw-alias-bg-module-platform);color:var(--dsw-alias-label-secondary);border-radius:999px;flex:none;padding:1px 8px;font-size:11px;font-weight:500;line-height:17px}.bq-readonly{color:var(--dsw-alias-label-tertiary);margin:12px 0 0;font-size:12px;line-height:1.5}";
 		const tagId = "bicqa-settings-ui/card.css";
 		if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId) + "]") === null) {
 			const tag = document.createElement("style");
@@ -63,6 +63,7 @@ window.__ModuleLoader__.load({
 			listeners = /* @__PURE__ */ new Set();
 			saving = false;
 			failed = false;
+			savedFlash = false;
 			constructor(scope, specs, secrets = []) {
 				this.scope = scope;
 				this.specs = new Map(specs.map((spec) => [spec.field, spec]));
@@ -87,7 +88,8 @@ window.__ModuleLoader__.load({
 					dirty: plan.length > 0,
 					invalid: plan.some((item) => item.run === void 0),
 					saving: this.saving,
-					failed: this.failed
+					failed: this.failed,
+					saved: this.savedFlash === true
 				};
 			}
 			field(field) {
@@ -125,6 +127,7 @@ window.__ModuleLoader__.load({
 						if (this.staged.size === 0 && !this.failed) return;
 						this.staged.clear();
 						this.failed = false;
+						this.savedFlash = false;
 						this.publish();
 					}
 				};
@@ -135,12 +138,14 @@ window.__ModuleLoader__.load({
 				if (plan.length === 0 || this.saving || writes.length !== plan.length) return;
 				this.saving = true;
 				this.failed = false;
+				this.savedFlash = false;
 				this.publish();
 				let landed = true;
 				for (const write of writes) landed = await write() && landed;
 				if (landed) this.staged.clear();
 				this.saving = false;
 				this.failed = !landed;
+				this.savedFlash = landed;
 				this.publish();
 			}
 			plan() {
@@ -206,6 +211,16 @@ window.__ModuleLoader__.load({
 		//#endregion
 		//#region field control
 		function FieldControl(props) {
+			const input = (0, react_jsx_runtime.jsx)("input", {
+				id: props.id,
+				className: props.invalid ? "bq-input-invalid bq-input" : "bq-input",
+				type: props.secret ? "password" : "text",
+				autoComplete: props.secret ? "off" : void 0,
+				value: props.text,
+				placeholder: props.placeholder ?? "",
+				disabled: props.disabled,
+				onChange: (event) => { props.onEdit(event.target.value); }
+			});
 			return (0, react_jsx_runtime.jsxs)("div", {
 				className: "bq-field",
 				children: [
@@ -216,16 +231,13 @@ window.__ModuleLoader__.load({
 							props.badge ? (0, react_jsx_runtime.jsx)("span", { className: props.badgeMuted ? "bq-badge-muted" : "bq-badge", children: props.badge }) : null
 						]
 					}),
-					(0, react_jsx_runtime.jsx)("input", {
-						id: props.id,
-						className: props.invalid ? "bq-input-invalid bq-input" : "bq-input",
-						type: props.secret ? "password" : "text",
-						autoComplete: props.secret ? "off" : void 0,
-						value: props.text,
-						placeholder: props.placeholder ?? "",
-						disabled: props.disabled,
-						onChange: (event) => { props.onEdit(event.target.value); }
-					}),
+					props.reveal ? (0, react_jsx_runtime.jsxs)("div", {
+						className: "bq-input-row",
+						children: [input, (0, react_jsx_runtime.jsx)("button", {
+							type: "button", className: "bq-reveal", disabled: props.disabled,
+							onClick: props.onToggleReveal, children: props.revealActive ? props.revealHideLabel : props.revealShowLabel
+						})]
+					}) : input,
 					(0, react_jsx_runtime.jsx)("p", {
 						className: props.invalid ? "bq-invalid" : "bq-hint",
 						children: props.invalid ? props.invalidLabel : props.hint
@@ -237,6 +249,7 @@ window.__ModuleLoader__.load({
 		//#region card
 		function BicqaCard(props) {
 			const [open, setOpen] = (0, react.useState)(false);
+			const [showKey, setShowKey] = (0, react.useState)(false);
 			const { t } = props;
 			const state = props.useBicqaCard((snapshot) => snapshot);
 			if (!state.available) return null;
@@ -268,8 +281,11 @@ window.__ModuleLoader__.load({
 						children: [
 							!state.writable ? (0, react_jsx_runtime.jsx)("p", { className: "bq-readonly", role: "status", children: t("readOnly") }) : null,
 							(0, react_jsx_runtime.jsx)(FieldControl, {
-								id: "bicqa-settings-api-key", secret: true, label: t("apiKeyLabel"), hint: t("apiKeyHint"),
+								id: "bicqa-settings-api-key", secret: !showKey, label: t("apiKeyLabel"), hint: t("apiKeyHint"),
 								invalidLabel: t("invalidValue"), disabled, badge: t("apiKeyBadge"), ...f.apiKey,
+								reveal: true, revealActive: showKey,
+								revealShowLabel: t("showKey"), revealHideLabel: t("hideKey"),
+								onToggleReveal: () => { setShowKey(!showKey); },
 								onEdit: (text) => { props.edit("apiKey", text); }
 							}),
 							(0, react_jsx_runtime.jsx)(FieldControl, {
@@ -312,6 +328,7 @@ window.__ModuleLoader__.load({
 								className: "bq-footer",
 								children: [
 									state.failed ? (0, react_jsx_runtime.jsx)("p", { className: "bq-failed", role: "status", children: t("saveFailed") }) : null,
+									state.saved ? (0, react_jsx_runtime.jsx)("p", { className: "bq-ok", role: "status", children: t("saved") }) : null,
 									(0, react_jsx_runtime.jsx)("button", {
 										type: "button", className: "bq-btn", disabled: !state.dirty || state.saving,
 										onClick: props.discard, children: t("discard")
@@ -386,7 +403,8 @@ window.__ModuleLoader__.load({
 			invalidValue: "Enter a value, or leave blank to use the default.",
 			invalidNumber: "Enter a number, or leave blank to use the default.",
 			invalidBoolean: "Enter true or false, or leave blank to use the default.",
-			apiKeyLabel: "API key (required)", apiKeyHint: "Required. BIC-QA API key (starts with sk-). If empty, BIC-QA tools are disabled. Write-only: leave blank to keep the current key (or stay unset); check configuration with bicqa_status.", apiKeyBadge: "Required · write-only",
+			apiKeyLabel: "API key (required)", apiKeyHint: "Required. BIC-QA API key (starts with sk-). If empty, BIC-QA tools are disabled. The saved key is never echoed here (write-only); use the eye to check what you typed, and bicqa_status to confirm the effective key.", apiKeyBadge: "Required · write-only",
+			showKey: "Show", hideKey: "Hide", saved: "Saved ✓",
 			baseUrlLabel: "API base URL", baseUrlHint: "Leave blank to use https://api.bic-qa.com",
 			languageLabel: "Language", languageHint: "Answer language, e.g. zh-CN",
 			timeoutLabel: "Request timeout (ms)", timeoutHint: "Default 300000",
@@ -404,7 +422,8 @@ window.__ModuleLoader__.load({
 			invalidValue: "请填写；留空表示使用默认值。",
 			invalidNumber: "请填数字；留空表示使用默认值。",
 			invalidBoolean: "请填 true 或 false；留空表示使用默认值。",
-			apiKeyLabel: "API Key（必填）", apiKeyHint: "必填。BIC-QA 密钥（sk- 开头），为空则 BIC-QA 功能不启用。仅写入：留空保存=保持当前密钥（若尚未配置则维持为空）；配置状态可用 bicqa_status 查看。", apiKeyBadge: "必填 · 仅写入",
+			apiKeyLabel: "API Key（必填）", apiKeyHint: "必填。BIC-QA 密钥（sk- 开头），为空则 BIC-QA 功能不启用。已保存的密钥不会在此回显（仅写入）；可用右侧「显示」核对本次输入，用 bicqa_status 确认生效的密钥与来源。", apiKeyBadge: "必填 · 仅写入",
+			showKey: "显示", hideKey: "隐藏", saved: "已保存 ✓",
 			baseUrlLabel: "API 基础地址", baseUrlHint: "留空使用 https://api.bic-qa.com",
 			languageLabel: "回答语言", languageHint: "如 zh-CN",
 			timeoutLabel: "请求超时（毫秒）", timeoutHint: "默认 300000",
