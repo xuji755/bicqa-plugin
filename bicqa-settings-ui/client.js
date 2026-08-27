@@ -213,9 +213,11 @@ window.__ModuleLoader__.load({
 		function FieldControl(props) {
 			const input = (0, react_jsx_runtime.jsx)("input", {
 				id: props.id,
+				name: props.id,
 				className: props.invalid ? "bq-input-invalid bq-input" : "bq-input",
 				type: props.secret ? "password" : "text",
-				autoComplete: props.secret ? "off" : void 0,
+				autoComplete: props.secret ? "new-password" : "off",
+				"data-lpignore": props.secret ? "true" : void 0,
 				value: props.text,
 				placeholder: props.placeholder ?? "",
 				disabled: props.disabled,
