@@ -290,6 +290,10 @@ window.__ModuleLoader__.load({
 								onToggleReveal: () => { setShowKey(!showKey); },
 								onEdit: (text) => { props.edit("apiKey", text); }
 							}),
+							state.keySource ? (0, react_jsx_runtime.jsx)("p", {
+								className: "bq-hint", role: "status",
+								children: t("effectiveSource") + "：" + (state.keySource === "settings" ? t("fromSettings") : t("fromFile"))
+							}) : null,
 							(0, react_jsx_runtime.jsx)(FieldControl, {
 								id: "bicqa-settings-base-url", label: t("baseUrlLabel"), hint: t("baseUrlHint"),
 								invalidLabel: t("invalidValue"), disabled, ...f.baseUrl,
@@ -355,6 +359,7 @@ window.__ModuleLoader__.load({
 			constructor(scope) {
 				this.scope = scope;
 				this.form = new CardForm(scope, [
+					textField("apiKey"),
 					textField("baseUrl"),
 					textField("language"),
 					numberField("timeoutMs"),
@@ -362,24 +367,22 @@ window.__ModuleLoader__.load({
 					textField("curlPath"),
 					numberField("maxUploadBytes"),
 					booleanField("autoDownloadReports")
-				], [{ field: "apiKey", write: (text) => this.writeApiKey(text) }]);
+				], []);
 				this.store = this.form.bind(() => this.projection());
 			}
-			async writeApiKey(text) {
-				// apiKey 在 schema 中标记为 role('secret')，宿主侧脱敏后浏览器拿不到写入后的值，
-				// 无法按值确认；因此只要写入调用未抛错即视为成功。
-				try {
-					await this.scope.set("apiKey", text);
-				} catch (e) {
-					return false;
-				}
-				return true;
-			}
 			projection() {
+				const snapshot = this.form.snapshotOf();
+				const displayKey = (snapshot.value && typeof snapshot.value.apiKeyDisplay === "string" && snapshot.value.apiKeyDisplay !== "") ? snapshot.value.apiKeyDisplay : null;
+				const keySource = (snapshot.value && typeof snapshot.value.apiKeySource === "string") ? snapshot.value.apiKeySource : null;
+				const apiKeyField = this.form.field("apiKey");
+				// 字段回显当前生效密钥（可能来自配置文件而非设置层）：设置层为空时用插件发布的 apiKeyDisplay
+				const apiKey = (apiKeyField.text === "" && displayKey !== null) ? { ...apiKeyField, text: displayKey, fromStored: true } : apiKeyField;
 				return {
 					...this.form.shell(),
+					displayKey,
+					keySource,
 					fields: {
-						apiKey: this.form.field("apiKey"),
+						apiKey,
 						baseUrl: this.form.field("baseUrl"),
 						language: this.form.field("language"),
 						timeoutMs: this.form.field("timeoutMs"),
@@ -405,8 +408,9 @@ window.__ModuleLoader__.load({
 			invalidValue: "Enter a value, or leave blank to use the default.",
 			invalidNumber: "Enter a number, or leave blank to use the default.",
 			invalidBoolean: "Enter true or false, or leave blank to use the default.",
-			apiKeyLabel: "API key (required)", apiKeyHint: "Required. BIC-QA API key (starts with sk-). If empty, BIC-QA tools are disabled. The saved key is never echoed here (write-only); use the eye to check what you typed, and bicqa_status to confirm the effective key.", apiKeyBadge: "Required · write-only",
+			apiKeyLabel: "API key (required)", apiKeyHint: "Required. BIC-QA API key (starts with sk-). Shows the currently effective key (masked by default; click Show for plaintext). If empty, BIC-QA tools are disabled. Edit and save to change it.", apiKeyBadge: "Required",
 			showKey: "Show", hideKey: "Hide", saved: "Saved ✓",
+			effectiveSource: "Effective source", fromSettings: "settings", fromFile: "config file",
 			baseUrlLabel: "API base URL", baseUrlHint: "Leave blank to use https://api.bic-qa.com",
 			languageLabel: "Language", languageHint: "Answer language, e.g. zh-CN",
 			timeoutLabel: "Request timeout (ms)", timeoutHint: "Default 300000",
@@ -424,8 +428,9 @@ window.__ModuleLoader__.load({
 			invalidValue: "请填写；留空表示使用默认值。",
 			invalidNumber: "请填数字；留空表示使用默认值。",
 			invalidBoolean: "请填 true 或 false；留空表示使用默认值。",
-			apiKeyLabel: "API Key（必填）", apiKeyHint: "必填。BIC-QA 密钥（sk- 开头），为空则 BIC-QA 功能不启用。已保存的密钥不会在此回显（仅写入）；可用右侧「显示」核对本次输入，用 bicqa_status 确认生效的密钥与来源。", apiKeyBadge: "必填 · 仅写入",
+			apiKeyLabel: "API Key（必填）", apiKeyHint: "必填。BIC-QA 密钥（sk- 开头），为空则 BIC-QA 功能不启用。此处回显当前生效的密钥（默认脱敏，点「显示」看明文）；修改后保存即生效。", apiKeyBadge: "必填",
 			showKey: "显示", hideKey: "隐藏", saved: "已保存 ✓",
+			effectiveSource: "生效来源", fromSettings: "设置界面", fromFile: "配置文件",
 			baseUrlLabel: "API 基础地址", baseUrlHint: "留空使用 https://api.bic-qa.com",
 			languageLabel: "回答语言", languageHint: "如 zh-CN",
 			timeoutLabel: "请求超时（毫秒）", timeoutHint: "默认 300000",

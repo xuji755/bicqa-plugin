@@ -69,7 +69,9 @@ export function apply(ctx, pluginConfig) {
     if (!Schema || !svc || typeof svc.register !== 'function') return false
     try {
       const scope = svc.register('bicqa', Schema.object({
-        apiKey: Schema.string().role('secret').description('BIC-QA API Key（必填，sk- 开头；为空则 BIC-QA 功能不启用）'),
+        apiKey: Schema.string().description('BIC-QA API Key（必填，sk- 开头；为空则 BIC-QA 功能不启用）'),
+        apiKeyDisplay: Schema.string().description('当前生效密钥（插件自动维护，供设置页回显，可显示明文）'),
+        apiKeySource: Schema.string().description('密钥来源：settings=设置层 / file=配置文件'),
         baseUrl: Schema.string().description('API 基础地址（默认 https://api.bic-qa.com）'),
         language: Schema.string().description('回答语言（默认 zh-CN）'),
         timeoutMs: Schema.number().description('请求超时毫秒（默认 300000）'),
@@ -221,6 +223,7 @@ export function apply(ctx, pluginConfig) {
             if (pluginCfg[k] !== undefined) cfg[k] = pluginCfg[k]
           }
           applySettingsOverlay()
+          publishKeyStatus()
           return true
         }
       } catch (e) { /* try next */ }
@@ -235,7 +238,23 @@ export function apply(ctx, pluginConfig) {
         if (!cfg.apiKey) cfg = null
       } catch (e) { cfg = null }
     }
+    publishKeyStatus()
     return !!cfg
+  }
+
+  // 把当前生效密钥（明文，供设置页回显）与来源发布到设置命名空间；值不变则不写，避免 watch 循环
+  let lastKeyDisplay = null
+  let lastKeySource = null
+  function publishKeyStatus() {
+    if (!settingsScope || !cfg) return
+    const display = cfg.apiKey ? String(cfg.apiKey) : ''
+    const source = settingsKeyApplied ? 'settings' : 'file'
+    if (display === lastKeyDisplay && source === lastKeySource) return
+    lastKeyDisplay = display
+    lastKeySource = source
+    try {
+      settingsScope.update({ apiKeyDisplay: display, apiKeySource: source })
+    } catch (e) { /* 设置写入失败不影响功能 */ }
   }
 
   async function readState() {
