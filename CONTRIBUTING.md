@@ -31,9 +31,9 @@
    git tag v1.1.0
    git push && git push --tags
    ```
-3. `.github/workflows/publish.yml` 自动把 **2 个 BIC-QA 包**（`@bic-qa/bicqa-plugin`、`@bic-qa/bicqa-settings-ui`）发布到 npm
+3. `.github/workflows/publish.yml` 自动把 **2 个 BIC-QA 包**（`@dbaiops/bicqa-plugin`、`@dbaiops/bicqa-settings-ui`）发布到 npm
    （需要仓库 Secret：`NPM_TOKEN`，npmjs.com → Access Tokens → 新建 **Publish** 类型 token 并启用 **2FA bypass**）。
-4. 自检：`npm view @bic-qa/bicqa-plugin version`。
+4. 自检：`npm view @dbaiops/bicqa-plugin version`。
 
 > 手动发布（不走 CI）见 `PUBLISH.md`；发布顺序：`bicqa-plugin` → `bicqa-settings-ui`。
 > `kes-perf-plugin` 与 `dsh-kes-bicqa` 目前**不发布**（KES 走仓库分发）；将来要发 bundle 需先发布 kes 包。

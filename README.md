@@ -12,8 +12,8 @@
 
 ```bash
 # 1. 安装已发布的 2 个 BIC-QA 包
-dsh plugin --profile web add @bic-qa/bicqa-plugin
-dsh plugin --profile web add @bic-qa/bicqa-settings-ui
+dsh plugin --profile web add @dbaiops/bicqa-plugin
+dsh plugin --profile web add @dbaiops/bicqa-settings-ui
 #    （bicqa-settings-ui 是设置界面卡片，新增后重启 DSH 生效）
 
 # 2. KES 组件（未发 npm，从本仓库分发）
@@ -31,10 +31,10 @@ git clone https://github.com/xuji755/bicqa-plugin.git
 
 | 组件 | 工具 | 用途 |
 |---|---|---|
-| `@bic-qa/kes-perf-plugin` | `kes_kwr_report` / `kes_perf_analyze` / `kes_perf_fetch` / `kes_perf_status` / `kes_sql_debug` | KWR 生成、关键指标采集、BIC-QA 深度分析（异步 + 官方 HTML 报告取回） |
-| `@bic-qa/bicqa-plugin` | `bicqa_ask`（默认异步流式）/ `bicqa_fetch` / `bicqa_ping` / `bicqa_status` 等 13 个 | BIC-QA 问答 / 报告分析 / 会话管理；设置命名空间 |
-| `@bic-qa/bicqa-settings-ui` | 浏览器设置卡片 | DSH 设置 → 插件配置 渲染 `bicqa` 表单 |
-| `@bic-qa/dsh-kes-bicqa` | bundle 聚合包 | `dsh plugin add` 一键安装全部 |
+| `@dbaiops/kes-perf-plugin` | `kes_kwr_report` / `kes_perf_analyze` / `kes_perf_fetch` / `kes_perf_status` / `kes_sql_debug` | KWR 生成、关键指标采集、BIC-QA 深度分析（异步 + 官方 HTML 报告取回） |
+| `@dbaiops/bicqa-plugin` | `bicqa_ask`（默认异步流式）/ `bicqa_fetch` / `bicqa_ping` / `bicqa_status` 等 13 个 | BIC-QA 问答 / 报告分析 / 会话管理；设置命名空间 |
+| `@dbaiops/bicqa-settings-ui` | 浏览器设置卡片 | DSH 设置 → 插件配置 渲染 `bicqa` 表单 |
+| `@dbaiops/dsh-kes-bicqa` | bundle 聚合包 | `dsh plugin add` 一键安装全部 |
 
 ## 仓库结构
 

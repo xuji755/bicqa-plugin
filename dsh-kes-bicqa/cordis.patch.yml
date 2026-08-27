@@ -1,8 +1,8 @@
-# @bic-qa/dsh-kes-bicqa —— KES 性能分析 + BIC-QA 工具集（一键安装补丁）
+# @dbaiops/dsh-kes-bicqa —— KES 性能分析 + BIC-QA 工具集（一键安装补丁）
 #
 # 安装（一条命令，自动加入本 profile 的 bundles 层）：
-#   dsh plugin --profile <profile名> add @bic-qa/dsh-kes-bicqa
-# 或手动：pnpm --dir <profile目录> add @bic-qa/dsh-kes-bicqa
+#   dsh plugin --profile <profile名> add @dbaiops/dsh-kes-bicqa
+# 或手动：pnpm --dir <profile目录> add @dbaiops/dsh-kes-bicqa
 #
 # 安装后必做（两处配置）：
 #   1) 本文件 mcp-client-kes 行的连接串（占位符）改成你的 KingbaseES 连接串；
@@ -36,7 +36,7 @@
 # ============================================================
 - insert:
     - id: kes-perf
-      name: '@bic-qa/kes-perf-plugin'
+      name: '@dbaiops/kes-perf-plugin'
 
 # ============================================================
 # BIC-QA OpenAPI 工具集（bicqa_ask 默认异步流式 / bicqa_fetch / bicqa_ping / bicqa_status 等 13 个）
@@ -44,11 +44,11 @@
 # ============================================================
 - insert:
     - id: bicqa
-      name: '@bic-qa/bicqa-plugin'
+      name: '@dbaiops/bicqa-plugin'
 
 # ============================================================
 # BIC-QA 设置卡片（浏览器端；Settings → 插件配置 渲染 bicqa 表单；新增后重启 DSH 生效）
 # ============================================================
 - insert:
     - id: bicqa-settings-ui
-      name: '@bic-qa/bicqa-settings-ui'
+      name: '@dbaiops/bicqa-settings-ui'

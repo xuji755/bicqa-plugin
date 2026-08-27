@@ -1,5 +1,5 @@
 {
-  "name": "@bic-qa/bicqa-plugin",
+  "name": "@dbaiops/bicqa-plugin",
   "version": "1.0.1",
   "type": "module",
   "main": "index.js",

@@ -1,8 +1,8 @@
-// KES 性能分析插件（@bic-qa/kes-perf-plugin）
+// KES 性能分析插件（@dbaiops/kes-perf-plugin）
 // DSH / Cordis 静态插件包：KES KWR 报告生成 + BIC-QA 深度分析（异步取回官方 HTML 分析报告）。
 // 用法（agent preset 或 host 组成中一行引用）：
 //   - id: kes-perf
-//     name: '@bic-qa/kes-perf-plugin'   （npm 安装）或 'file:///abs/path/kes-perf-plugin/index.js'（本地）
+//     name: '@dbaiops/kes-perf-plugin'   （npm 安装）或 'file:///abs/path/kes-perf-plugin/index.js'（本地）
 // 配置（优先级：插件行 config > bicqa.config.json > 环境变量 > 默认值）：
 //   必填: apiKey（BIC-QA 密钥）、kes.dbUrl（KES 连接串，需读写权限）
 //   可选: kes.mcpServerJs / kes.driverNodePath / kes.topn / outputDir / curlPath / baseUrl

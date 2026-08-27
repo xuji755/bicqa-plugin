@@ -1,7 +1,7 @@
 # 发布指南（npm 公共插件库）
 
 把本项目发布到 npm 供大家 `dsh plugin add` 安装使用。
-**当前发布范围：2 个 BIC-QA 包**（`@bic-qa/bicqa-plugin`、`@bic-qa/bicqa-settings-ui`）；
+**当前发布范围：2 个 BIC-QA 包**（`@dbaiops/bicqa-plugin`、`@dbaiops/bicqa-settings-ui`）；
 KES 相关（`kes-perf-plugin`、bundle `dsh-kes-bicqa`）**不发布**，通过本仓库开源分发（file:// / GitHub 安装）。
 
 ## 〇、GitHub 仓库（先建好再发布）
@@ -32,21 +32,21 @@ gh repo create xuji755/bicqa-plugin --public --source . --remote origin --push
 
 ## 〇、发布前的检查清单
 
-1. 已填好你的账号信息：npm scope = `@bic-qa`（你的 npm 用户名），`repository.url` = `https://github.com/xuji755/bicqa-plugin.git`（记得先在 GitHub 建同名仓库 `xuji755/bicqa-plugin`）；
+1. 已填好你的账号信息：npm scope = `@dbaiops`（你的 npm 组织），`repository.url` = `https://github.com/xuji755/bicqa-plugin.git`（记得先在 GitHub 建同名仓库 `xuji755/bicqa-plugin`）；
 2. 确认没有把 `node_modules`、`apply-diag.json`、`bicqa.config.json`（含密钥！）打进发布包：
    - npm **永远不会**打包 `node_modules`（schemastery 等依赖会在安装时自动拉取）；
    - 每个包 `files` 字段已限定只发布必要文件（`index.js` / `client.js` / `cordis.patch.yml`）；
    - 用 `npm pack --dry-run` 预览包内容，确认不含 `bicqa.config.json`、`apply-diag.json`、`node_modules`；
 3. 发布前先在本地按 `README-install.md` 完整验证一遍功能（本机已通过）。
 
-> 包清单（scope 为 `@bic-qa`，即你的 npm 用户名；✅=发布到 npm，⬜=仓库开源不发布）：
+> 包清单（scope 为 `@dbaiops`，即你的 npm 组织；✅=发布到 npm，⬜=仓库开源不发布）：
 >
 > | 包 | 内容 | 发布 |
 > |---|---|---|
-> | `@bic-qa/bicqa-plugin` | BIC-QA 工具集（13 工具）+ 设置命名空间 | ✅ |
-> | `@bic-qa/bicqa-settings-ui` | 浏览器端设置卡片（dsh.client 双面包） | ✅ |
-> | `@bic-qa/kes-perf-plugin` | KES KWR 生成 + BIC-QA 深度分析（5 工具） | ⬜（依赖本地修复版 kb 驱动，走仓库分发） |
-> | `@bic-qa/dsh-kes-bicqa` | bundle 聚合包（依赖 kes，未发布） | ⬜ |
+> | `@dbaiops/bicqa-plugin` | BIC-QA 工具集（13 工具）+ 设置命名空间 | ✅ |
+> | `@dbaiops/bicqa-settings-ui` | 浏览器端设置卡片（dsh.client 双面包） | ✅ |
+> | `@dbaiops/kes-perf-plugin` | KES KWR 生成 + BIC-QA 深度分析（5 工具） | ⬜（依赖本地修复版 kb 驱动，走仓库分发） |
+> | `@dbaiops/dsh-kes-bicqa` | bundle 聚合包（依赖 kes，未发布） | ⬜ |
 
 ## 一、npm 账号申请（你现在就可以做）
 
@@ -89,8 +89,8 @@ git push && git push --tags
 
 ```bash
 # ① 安装已发布的 BIC-QA 包
-dsh plugin --profile web add @bic-qa/bicqa-plugin
-dsh plugin --profile web add @bic-qa/bicqa-settings-ui
+dsh plugin --profile web add @dbaiops/bicqa-plugin
+dsh plugin --profile web add @dbaiops/bicqa-settings-ui
 #    （bicqa-settings-ui 是浏览器卡片；新增客户端包后重启 DSH 生效）
 
 # ② KES 组件从本仓库分发（未发 npm）
@@ -104,10 +104,10 @@ git clone https://github.com/xuji755/bicqa-plugin.git
 ### 方式 B：手动在 cordis.patch.yml 加行
 
 ```bash
-dsh plugin --profile web add @bic-qa/bicqa-plugin
+dsh plugin --profile web add @dbaiops/bicqa-plugin
 # 然后手动加行：
 #   - id: bicqa
-#     name: '@bic-qa/bicqa-plugin'
+#     name: '@dbaiops/bicqa-plugin'
 #     config: { configPath: '绝对路径/bicqa.config.json' }   # 可选，默认读工作区根 bicqa.config.json
 ```
 
@@ -121,8 +121,8 @@ dsh plugin --profile web add @bic-qa/bicqa-plugin
 ## 四、发布后自检
 
 ```bash
-npm view @bic-qa/bicqa-plugin version          # 能看到版本即发布成功
-npm view @bic-qa/bicqa-settings-ui version     # 能看到版本即发布成功
+npm view @dbaiops/bicqa-plugin version          # 能看到版本即发布成功
+npm view @dbaiops/bicqa-settings-ui version     # 能看到版本即发布成功
 # 在干净环境（或另一台机器）按「方式 A」安装验证一次最稳妥
 ```
 

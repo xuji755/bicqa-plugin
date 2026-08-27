@@ -1,8 +1,8 @@
-// BIC-QA OpenAPI 工具集（@bic-qa/bicqa-plugin）
+// BIC-QA OpenAPI 工具集（@dbaiops/bicqa-plugin）
 // DSH / Cordis 静态插件包：数据库知识问答、AWR/日志/附件分析、报告下载、会话管理。
 // 用法（agent preset 或 host 组成中一行引用）：
 //   - id: bicqa
-//     name: '@bic-qa/bicqa-plugin'   （npm 安装）或 'file:///abs/path/bicqa-plugin/index.js'（本地）
+//     name: '@dbaiops/bicqa-plugin'   （npm 安装）或 'file:///abs/path/bicqa-plugin/index.js'（本地）
 // 配置（优先级：插件行 config > bicqa.config.json > 设置界面）：
 //   必填: apiKey；可选: baseUrl/language/timeoutMs/outputDir/curlPath/maxUploadBytes/autoDownloadReports
 //   插件行 config 可指定: { configPath: '绝对路径/bicqa.config.json', apiKey: '...', ... }

@@ -1,5 +1,5 @@
 {
-  "name": "@bic-qa/dsh-kes-bicqa",
+  "name": "@dbaiops/dsh-kes-bicqa",
   "version": "1.0.1",
   "type": "module",
   "description": "KES 性能分析 + BIC-QA 工具集一键安装包（DSH profile bundle）：MCP 只读接入 + KWR 报告生成/深度分析（异步取回官方 HTML 分析报告）+ BIC-QA 知识问答/报告分析 + 设置界面卡片。",
@@ -21,9 +21,9 @@
     "cordis.patch.yml"
   ],
   "dependencies": {
-    "@bic-qa/kes-perf-plugin": "^1.0.0",
-    "@bic-qa/bicqa-plugin": "^1.0.0",
-    "@bic-qa/bicqa-settings-ui": "^1.0.0",
+    "@dbaiops/kes-perf-plugin": "^1.0.0",
+    "@dbaiops/bicqa-plugin": "^1.0.0",
+    "@dbaiops/bicqa-settings-ui": "^1.0.0",
     "@deepseek-ai/dsh-mcp-client": "^0.1.1-rc.2",
     "@modelcontextprotocol/server-postgres": "^0.6.2"
   },
