@@ -1,0 +1,38 @@
+{
+  "name": "@bic-qa/kes-perf-plugin",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js"
+  ],
+  "description": "KingbaseES（KES）性能分析插件：用官方 kb 驱动生成 KWR HTML 报告并交给 BIC-QA 深度分析，异步发起、自动取回官方 HTML 分析报告。DSH/Cordis 兼容。",
+  "keywords": [
+    "dsh",
+    "cordis",
+    "kingbasees",
+    "kes",
+    "kwr",
+    "bic-qa",
+    "performance",
+    "awr"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xuji755/blue883848.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

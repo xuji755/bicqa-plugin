@@ -1,0 +1,18 @@
+2026-08-20T10:12:31.123+08:00
+Errors in file /u01/app/oracle/diag/rdbms/orcl/orcl/trace/orcl_ora_12345.trc:
+ORA-00600: internal error code, arguments: [kglsim_4], [], [], [], [], [], [], [], [], [], [], []
+
+2026-08-20T10:15:02.456+08:00
+Errors in file /u01/app/oracle/diag/rdbms/orcl/orcl/trace/orcl_ora_12345.trc:
+ORA-01555: snapshot too old: rollback segment number 12 with name "_SYSSMU12_2456781234$" too small
+
+2026-08-20T10:18:44.789+08:00
+Thread 1 cannot allocate new log, sequence 45213
+Checkpoint not complete
+  Current log# 3 seq# 45213 mem# 0: /u01/app/oracle/oradata/orcl/redo03.log
+
+2026-08-20T10:22:10.101+08:00
+ORA-1653: unable to extend file /u01/app/oracle/oradata/orcl/ts_users01.dbf by 128 in tablespace USERS
+
+2026-08-20T10:35:55.330+08:00
+ALTER SYSTEM SET open_cursors=300 SCOPE=BOTH;

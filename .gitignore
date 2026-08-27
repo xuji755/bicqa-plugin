@@ -1,0 +1,31 @@
+# 依赖安装产物（npm/pnpm 拉取；bicqa-plugin 的 schemastery 等）
+node_modules/
+# 例外：修复后的 kb 驱动整体 vendored（clone 即用，勿删）
+!driver/nodejs/node_modules/
+
+# MCP server 是 bundle 依赖安装产物（`dsh plugin add` 时 pnpm 拉取到 profile）
+mcp/
+
+# 本地配置与密钥 —— 绝不提交
+bicqa.config.json
+*.local.json
+
+# 开发过程产物 / 参考材料（不入库）
+docs/
+driver-v8/
+kes/
+probe/
+PostgreSQL冻结与死元组回收参数深度解析.md
+
+# 运行产物
+apply-diag.json
+bicqa.state.json
+kes_tasks.json
+bicqa-reports/
+legacy/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

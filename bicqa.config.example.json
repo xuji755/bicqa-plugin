@@ -1,0 +1,16 @@
+{
+  "apiKey": "sk-你的BIC-QA_API_KEY",
+  "baseUrl": "https://api.bic-qa.com",
+  "language": "zh-CN",
+  "timeoutMs": 300000,
+  "outputDir": "bicqa-reports",
+  "curlPath": "curl.exe",
+  "maxUploadBytes": 20971520,
+  "autoDownloadReports": true,
+  "kes": {
+    "dbUrl": "postgresql://USER:PASSWORD@HOST:5432/kingbase",
+    "mcpServerJs": "node_modules/@modelcontextprotocol/server-postgres/dist/index.js",
+    "driverNodePath": "node_modules/kb/node_modules",
+    "topn": 30
+  }
+}

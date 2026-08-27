@@ -1,0 +1,54 @@
+# @bic-qa/dsh-kes-bicqa —— KES 性能分析 + BIC-QA 工具集（一键安装补丁）
+#
+# 安装（一条命令，自动加入本 profile 的 bundles 层）：
+#   dsh plugin --profile <profile名> add @bic-qa/dsh-kes-bicqa
+# 或手动：pnpm --dir <profile目录> add @bic-qa/dsh-kes-bicqa
+#
+# 安装后必做（两处配置）：
+#   1) 本文件 mcp-client-kes 行的连接串（占位符）改成你的 KingbaseES 连接串；
+#   2) 在工作区根放 bicqa.config.json 配置 BIC-QA apiKey 与 kes.dbUrl（见项目 README）。
+
+# ============================================================
+# KingbaseES 只读接入（可选；提供 mcp__kes__query 工具）
+#   args[1] 是连接串占位符 —— 安装后务必改成你的连接串（如报相对路径错误，改绝对路径）
+# ============================================================
+- insert:
+    - id: mcp-client-kes
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        transport: stdio
+        serverName: kes
+        command: node
+        args:
+          - 'node_modules/@modelcontextprotocol/server-postgres/dist/index.js'
+          - 'postgresql://USER:PASSWORD@HOST:5432/kingbase'
+        toolCallTimeoutMs: 60000
+        failOnStartupError: false
+        reconnect:
+          enabled: true
+          initialDelayMs: 2000
+          maxDelayMs: 30000
+          maxAttempts: 10
+
+# ============================================================
+# KES 性能分析插件（kes_kwr_report / kes_perf_analyze / kes_perf_fetch / kes_perf_status / kes_sql_debug）
+# 配置读取：插件行 config > 工作区 bicqa.config.json > 环境变量（见插件 README）
+# ============================================================
+- insert:
+    - id: kes-perf
+      name: '@bic-qa/kes-perf-plugin'
+
+# ============================================================
+# BIC-QA OpenAPI 工具集（bicqa_ask 默认异步流式 / bicqa_fetch / bicqa_ping / bicqa_status 等 13 个）
+# 配置读取：插件行 config > 工作区 bicqa.config.json > DSH 设置界面（bicqa 命名空间）
+# ============================================================
+- insert:
+    - id: bicqa
+      name: '@bic-qa/bicqa-plugin'
+
+# ============================================================
+# BIC-QA 设置卡片（浏览器端；Settings → 插件配置 渲染 bicqa 表单；新增后重启 DSH 生效）
+# ============================================================
+- insert:
+    - id: bicqa-settings-ui
+      name: '@bic-qa/bicqa-settings-ui'
