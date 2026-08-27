@@ -53,6 +53,8 @@ export function apply(ctx, pluginConfig) {
   }
 
   const pluginCfg = (pluginConfig && typeof pluginConfig === 'object') ? pluginConfig : {}
+  // curl 可执行文件默认值按平台区分：Windows 用 curl.exe，Linux/macOS 用 curl
+  const DEFAULT_CURL = process.platform === 'win32' ? 'curl.exe' : 'curl'
 
   // ---------- config & state ----------
   let cfg = null
@@ -72,7 +74,7 @@ export function apply(ctx, pluginConfig) {
         language: Schema.string().description('回答语言（默认 zh-CN）'),
         timeoutMs: Schema.number().description('请求超时毫秒（默认 300000）'),
         outputDir: Schema.string().description('报告输出目录（默认 bicqa-reports）'),
-        curlPath: Schema.string().description('curl 可执行文件（默认 curl.exe）'),
+        curlPath: Schema.string().description('curl 可执行文件（默认 curl.exe / Linux 为 curl）'),
         maxUploadBytes: Schema.number().description('附件上传上限字节（默认 20971520）'),
         autoDownloadReports: Schema.boolean().description('是否自动下载报告（默认 true）')
       }))
@@ -291,7 +293,7 @@ export function apply(ctx, pluginConfig) {
   async function execCurl(args, opts) {
     opts = opts || {}
     const timeoutMs = opts.timeoutMs || (cfg && cfg.timeoutMs) || 120000
-    const curlPath = (cfg && cfg.curlPath) || 'curl.exe'
+    const curlPath = (cfg && cfg.curlPath) || DEFAULT_CURL
     const argv = [curlPath, '-sS', '-L'].concat(args)
     if (opts.noBuffer) argv.push('-N')
     argv.push('--max-time', String(Math.max(30, Math.floor(timeoutMs / 1000))))
@@ -453,7 +455,7 @@ export function apply(ctx, pluginConfig) {
       let handle
       try {
         handle = subprocess.spawn({
-          argv: [(cfg && cfg.curlPath) || 'curl.exe', '-sS', '-L', '-N'].concat(args),
+          argv: [(cfg && cfg.curlPath) || DEFAULT_CURL, '-sS', '-L', '-N'].concat(args),
           cwd: cfgProcessPath ? dirOf(cfgProcessPath) : '.',
           stdio: { stdin: { data: JSON.stringify(payload) }, stdout: 'pipe', stderr: 'pipe' },
           graceMs: 5000,
@@ -768,7 +770,7 @@ export function apply(ctx, pluginConfig) {
           config: cfg ? {
             apiKey: maskKey(cfg.apiKey), baseUrl: cfg.baseUrl || 'https://api.bic-qa.com',
             language: cfg.language || 'zh-CN', timeoutMs: cfg.timeoutMs || 300000,
-            outputDir: cfg.outputDir || 'bicqa-reports', curlPath: (cfg.curlPath || 'curl.exe')
+            outputDir: cfg.outputDir || 'bicqa-reports', curlPath: (cfg.curlPath || DEFAULT_CURL)
           } : null,
           configPath: cfgProcessPath || null,
           statePath: statePath || null,
@@ -796,7 +798,7 @@ export function apply(ctx, pluginConfig) {
           code: uw.code || null,
           message: uw.ok ? '连通正常，鉴权通过（会话总数 ' + ((uw.value && uw.value.total) || 0) + '）' : uw.message,
           baseUrl: cfg.baseUrl || 'https://api.bic-qa.com',
-          curlPath: (cfg.curlPath || 'curl.exe')
+          curlPath: (cfg.curlPath || DEFAULT_CURL)
         }
       }
     },

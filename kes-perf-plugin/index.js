@@ -461,7 +461,7 @@ export function apply(ctx, pluginConfig) {
   async function execCurl(args, opts) {
     opts = opts || {}
     const timeoutMs = opts.timeoutMs || 120000
-    const curlPath = (cfg && cfg.curlPath) || 'curl.exe'
+    const curlPath = (cfg && cfg.curlPath) || (process.platform === 'win32' ? 'curl.exe' : 'curl')
     const argv = [curlPath, '-sS', '-L'].concat(args)
     if (opts.noBuffer) argv.push('-N')
     argv.push('--max-time', String(Math.max(30, Math.floor(timeoutMs / 1000))))

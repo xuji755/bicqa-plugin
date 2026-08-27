@@ -1,6 +1,6 @@
 {
   "name": "@dbaiops/bicqa-plugin",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "type": "module",
   "main": "index.js",
   "exports": {
@@ -8,8 +8,14 @@
     "./package.json": "./package.json"
   },
   "files": [
-    "index.js"
+    "index.js",
+    "cordis.patch.yml"
   ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
   "description": "BIC-QA OpenAPI 工具集（DSH/Cordis 插件）：数据库知识问答 / AWR 与日志分析 / 附件上传 / 报告下载 / 会话管理；默认异步发起、流式取回；注册 bicqa 设置命名空间（可在 DSH 设置界面配置 API Key）。",
   "keywords": [
     "dsh",

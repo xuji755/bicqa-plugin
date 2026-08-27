@@ -1,0 +1,8 @@
+# @dbaiops/bicqa-plugin —— 随包分发的 profile 补丁
+# 声明于 package.json 的 dsh.bundle.patch：`dsh plugin add`（或之后任何一次 add/update）
+# 会把本包自动提升为 profile layer，本行随之生效，无需手动挂载。
+# 配置：工作区根放 bicqa.config.json（apiKey 必填；参考 bicqa.config.example.json）；
+#       或在本行加 config.configPath 指定绝对路径。
+- insert:
+    - id: bicqa
+      name: '@dbaiops/bicqa-plugin'

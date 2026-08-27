@@ -347,12 +347,14 @@ window.__ModuleLoader__.load({
 				this.store = this.form.bind(() => this.projection());
 			}
 			async writeApiKey(text) {
+				// apiKey 在 schema 中标记为 role('secret')，宿主侧脱敏后浏览器拿不到写入后的值，
+				// 无法按值确认；因此只要写入调用未抛错即视为成功。
 				try {
 					await this.scope.set("apiKey", text);
 				} catch (e) {
 					return false;
 				}
-				return this.form.userLayer()?.["apiKey"] === text;
+				return true;
 			}
 			projection() {
 				return {
@@ -389,7 +391,7 @@ window.__ModuleLoader__.load({
 			languageLabel: "Language", languageHint: "Answer language, e.g. zh-CN",
 			timeoutLabel: "Request timeout (ms)", timeoutHint: "Default 300000",
 			outputDirLabel: "Report output dir", outputDirHint: "Relative to the config file dir, e.g. bicqa-reports",
-			curlLabel: "curl executable", curlHint: "Default curl.exe",
+			curlLabel: "curl executable", curlHint: "Default: curl.exe (Windows) / curl (Linux/macOS)",
 			maxBytesLabel: "Upload cap (bytes)", maxBytesHint: "Default 20971520 (20 MB)",
 			autoDlLabel: "Auto-download reports", autoDlHint: "true or false; default true"
 		};
@@ -407,7 +409,7 @@ window.__ModuleLoader__.load({
 			languageLabel: "回答语言", languageHint: "如 zh-CN",
 			timeoutLabel: "请求超时（毫秒）", timeoutHint: "默认 300000",
 			outputDirLabel: "报告输出目录", outputDirHint: "相对配置文件目录，如 bicqa-reports",
-			curlLabel: "curl 可执行文件", curlHint: "默认 curl.exe",
+			curlLabel: "curl 可执行文件", curlHint: "默认 curl.exe（Windows）/ curl（Linux/macOS）",
 			maxBytesLabel: "上传上限（字节）", maxBytesHint: "默认 20971520（20MB）",
 			autoDlLabel: "自动下载报告", autoDlHint: "true 或 false；默认 true"
 		};

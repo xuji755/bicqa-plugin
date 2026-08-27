@@ -1,6 +1,6 @@
 {
   "name": "@dbaiops/bicqa-settings-ui",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "type": "module",
   "main": "index.js",
   "exports": {
@@ -10,11 +10,15 @@
   },
   "files": [
     "index.js",
-    "client.js"
+    "client.js",
+    "cordis.patch.yml"
   ],
   "dsh": {
     "client": {
       "platform": "web"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
     }
   },
   "description": "BIC-QA 插件设置卡片（浏览器端，DSH dsh.client 双面包）：在 DSH 设置 → 插件配置 渲染 bicqa 命名空间的表单（API Key / 基础地址 / 超时 / 输出目录等）。",

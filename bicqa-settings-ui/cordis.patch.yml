@@ -1,0 +1,6 @@
+# @dbaiops/bicqa-settings-ui —— 随包分发的 profile 补丁
+# 声明于 package.json 的 dsh.bundle.patch：`dsh plugin add` 会把本包自动提升为 profile layer。
+# 本行注册浏览器端设置卡片（Settings → 插件配置 的 bicqa 表单）；新增后重启 DSH 生效。
+- insert:
+    - id: bicqa-settings-ui
+      name: '@dbaiops/bicqa-settings-ui'
